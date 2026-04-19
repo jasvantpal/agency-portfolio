@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXUS — We Build Modern Websites for Your Business</title>
+<meta name="description" content="Award-winning digital studio crafting modern websites and brand experiences." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0b14;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --muted: #9aa0b4;
+    --primary: #ff6b35;
+    --primary-2: #ff3d7f;
+    --accent: #b537f2;
+    --grad: linear-gradient(135deg, #ff6b35, #ff3d7f);
+    --grad-aurora: linear-gradient(135deg, #b537f2, #ff3d7f, #ff6b35);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255,107,53,0.15), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(181,55,242,0.18), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(80,120,255,0.12), transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .gradient-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-text-aurora {
+    background: var(--grad-aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+  }
+
+  /* NAV */
+  .nav-wrap { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 24px; }
+  .nav {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px; border-radius: 999px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .logo { font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.25rem; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: var(--muted); font-size: 0.9rem; position: relative; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0;
+    background: var(--grad); transition: width .3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 999px; font-weight: 500; font-size: 0.9rem;
+    border: none; cursor: pointer; transition: transform .25s, box-shadow .25s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--grad); color: #1a0a0a;
+    box-shadow: 0 10px 30px -10px rgba(255,107,53,0.7);
+  }
+  .btn-primary:hover { transform: scale(1.05); box-shadow: 0 15px 40px -10px rgba(255,107,53,0.9); }
+  .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero { padding: 160px 24px 80px; position: relative; }
+  .blob-bg { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+  .blob-1 { top: -100px; left: -100px; width: 400px; height: 400px; background: rgba(255,107,53,0.25); animation: blob 18s ease-in-out infinite; }
+  .blob-2 { top: 100px; right: -50px; width: 350px; height: 350px; background: rgba(181,55,242,0.25); animation: blob 22s ease-in-out infinite reverse; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: 1200px; margin: 0 auto; position: relative; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  .hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 24px; }
+  .hero p { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin-bottom: 36px; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-visual {
+    aspect-ratio: 1; max-width: 500px; margin: 0 auto; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .blob-shape {
+    width: 80%; height: 80%; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff6b35, #ff3d7f, #b537f2, #5078ff, #00d4ff, #ff6b35);
+    filter: blur(2px);
+    animation: float 8s ease-in-out infinite, spin 20s linear infinite;
+    box-shadow: 0 30px 80px rgba(255,107,53,0.4);
+  }
+  .blob-shape::before {
+    content: ''; position: absolute; inset: 15%; border-radius: 50%;
+    background: var(--bg); filter: blur(20px);
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; position: relative; }
+  .section-head { text-align: center; margin-bottom: 56px; }
+  .eyebrow { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+  /* SERVICES */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .grid-4 { grid-template-columns: 1fr; } }
+  .service-card {
+    padding: 28px; border-radius: 20px;
+    transition: transform .4s, box-shadow .4s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px -10px rgba(181,55,242,0.3); }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 1.4rem;
+    transition: transform .3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.15) rotate(-5deg); }
+  .service-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .service-card p { color: var(--muted); font-size: 0.9rem; }
+
+  /* STATS */
+  .stats {
+    max-width: 1200px; margin: 0 auto; padding: 50px;
+    border-radius: 28px; position: relative; overflow: hidden;
+  }
+  .stats::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--grad); opacity: 0.08;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; position: relative; }
+  @media (max-width: 700px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-num { font-family: 'Space Grotesk'; font-weight: 700; font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .stat-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 6px; }
+
+  /* PORTFOLIO */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid-3 { grid-template-columns: 1fr; } }
+  .project {
+    aspect-ratio: 4/5; border-radius: 20px; position: relative; overflow: hidden; cursor: pointer;
+    transition: transform .4s, box-shadow .4s;
+  }
+  .project:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -10px rgba(0,0,0,0.6); }
+  .project-bg { position: absolute; inset: 0; }
+  .p1 { background: linear-gradient(135deg, #ff6b35, #ff3d7f, #b537f2); }
+  .p2 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+  .p3 { background: linear-gradient(135deg, #fbbf24, #ef4444); }
+  .p4 { background: linear-gradient(135deg, #d946ef, #6366f1); }
+  .p5 { background: linear-gradient(135deg, #38bdf8, #4f46e5); }
+  .p6 { background: linear-gradient(135deg, #f43f5e, #fb923c); }
+  .project::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(11,11,20,0.95), transparent 60%);
+  }
+  .project-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; z-index: 2; }
+  .project-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: #fff; opacity: 0.9; margin-bottom: 6px; }
+  .project-info h3 { font-size: 1.5rem; }
+
+  /* TESTIMONIALS */
+  .testimonial {
+    padding: 28px; border-radius: 20px;
+    transition: transform .4s;
+  }
+  .testimonial:hover { transform: translateY(-4px); }
+  .stars { color: var(--primary); margin-bottom: 16px; }
+  .testimonial p { margin-bottom: 20px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; color: #1a0a0a; font-size: 0.85rem;
+  }
+  .author-name { font-size: 0.9rem; font-weight: 600; }
+  .author-role { font-size: 0.75rem; color: var(--muted); }
+
+  /* PRICING */
+  .price-card {
+    padding: 36px 28px; border-radius: 24px; position: relative;
+    transition: transform .4s;
+  }
+  .price-card:hover { transform: translateY(-6px); }
+  .price-card.featured {
+    background: var(--grad); color: #1a0a0a;
+    box-shadow: 0 30px 80px -20px rgba(255,107,53,0.6);
+  }
+  .price-card.featured .muted, .price-card.featured .feature-list li { color: rgba(26,10,10,0.85); }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--bg); color: var(--primary);
+    padding: 4px 14px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+    border: 1px solid rgba(255,107,53,0.4);
+  }
+  .price-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
+  .price-card .muted { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+  .price-amount { font-size: 3rem; font-weight: 700; font-family: 'Space Grotesk'; margin-bottom: 28px; }
+  .feature-list { list-style: none; margin-bottom: 28px; }
+  .feature-list li { display: flex; gap: 12px; padding: 6px 0; font-size: 0.9rem; color: var(--text); }
+  .feature-list li::before { content: '✓'; color: var(--primary); font-weight: bold; }
+  .price-card.featured .feature-list li::before { color: #1a0a0a; }
+  .btn-block { width: 100%; justify-content: center; }
+
+  /* CTA */
+  .cta-box {
+    max-width: 900px; margin: 0 auto; padding: 64px 32px;
+    border-radius: 28px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-box h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 16px; }
+  .cta-box p { color: var(--muted); max-width: 480px; margin: 0 auto 32px; }
+  .cta-form { display: flex; gap: 12px; max-width: 440px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .cta-form input {
+    flex: 1; min-width: 200px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 999px; padding: 14px 20px;
+    color: var(--text); font-family: inherit; font-size: 0.9rem;
+    outline: none;
+  }
+  .cta-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255,107,53,0.2); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 60px 24px 32px; margin-top: 48px; }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-grid h4 { font-size: 0.9rem; margin-bottom: 16px; }
+  .footer-grid ul { list-style: none; }
+  .footer-grid ul li { margin-bottom: 8px; }
+  .footer-grid ul a { color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+  .footer-grid ul a:hover { color: var(--text); }
+  .socials { display: flex; gap: 10px; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .25s;
+  }
+  .social-icon:hover { background: var(--grad); transform: scale(1.1); border-color: transparent; }
+  .footer-bottom {
+    max-width: 1200px; margin: 32px auto 0; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    color: var(--muted); font-size: 0.8rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,-50px) scale(1.1); } 66% { transform: translate(-30px,30px) scale(0.95); } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav glass">
+    <div class="logo">NE<span class="gradient-text">XUS</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary">Get Started</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="blob-bg blob-1"></div>
+  <div class="blob-bg blob-2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="badge glass"><span class="dot"></span> Award-winning digital studio · 2026</div>
+      <h1>We Build <span class="gradient-text">Modern Websites</span> for Your Business</h1>
+      <p>Crafting next-generation digital experiences that drive growth, engagement, and lasting impact for ambitious brands worldwide.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Start Project →</a>
+        <a href="#portfolio" class="btn btn-ghost">View Our Work</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="blob-shape"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What We Do</p>
+      <h2>Services that <span class="gradient-text">deliver results</span></h2>
+    </div>
+    <div class="grid-4">
+      <div class="service-card glass reveal">
+        <div class="service-icon">🎨</div>
+        <h3>Web Design</h3>
+        <p>Pixel-perfect interfaces designed to convert visitors into loyal customers.</p>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon">⚡</div>
+        <h3>Development</h3>
+        <p>Lightning-fast, scalable web apps built with modern frameworks.</p>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon">🔍</div>
+        <h3>SEO Marketing</h3>
+        <p>Data-driven strategies that put your brand at the top of search results.</p>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon">✨</div>
+        <h3>Brand Identity</h3>
+        <p>Distinctive visual systems that make your brand unforgettable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="stats glass reveal">
+    <div class="stats-grid">
+      <div><div class="stat-num gradient-text" data-count="250">0</div><div class="stat-label">Projects</div></div>
+      <div><div class="stat-num gradient-text" data-count="180">0</div><div class="stat-label">Clients</div></div>
+      <div><div class="stat-num gradient-text" data-count="12">0</div><div class="stat-label">Years</div></div>
+      <div><div class="stat-num gradient-text" data-count="45">0</div><div class="stat-label">Awards</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Featured Work</p>
+      <h2>Recent projects we're <span class="gradient-text-aurora">proud of</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="project reveal"><div class="project-bg p1"></div><div class="project-info"><div class="project-tag">Fintech</div><h3>Lumen Finance</h3></div></div>
+      <div class="project reveal"><div class="project-bg p2"></div><div class="project-info"><div class="project-tag">Branding</div><h3>Verde Studio</h3></div></div>
+      <div class="project reveal"><div class="project-bg p3"></div><div class="project-info"><div class="project-tag">Web App</div><h3>Atlas Travel</h3></div></div>
+      <div class="project reveal"><div class="project-bg p4"></div><div class="project-info"><div class="project-tag">E-commerce</div><h3>Nova Commerce</h3></div></div>
+      <div class="project reveal"><div class="project-bg p5"></div><div class="project-info"><div class="project-tag">Mobile</div><h3>Pulse Health</h3></div></div>
+      <div class="project reveal"><div class="project-bg p6"></div><div class="project-info"><div class="project-tag">Dashboard</div><h3>Forge SaaS</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Client Stories</p>
+      <h2>Trusted by <span class="gradient-text">visionary teams</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"NEXUS transformed our online presence completely. Conversions jumped 240% in three months."</p>
+        <div class="testimonial-author"><div class="avatar">SC</div><div><div class="author-name">Sarah Chen</div><div class="author-role">CEO, Lumen Finance</div></div></div>
+      </div>
+      <div class="testimonial glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The team's attention to detail is unmatched. Every pixel feels intentional, every interaction effortless."</p>
+        <div class="testimonial-author"><div class="avatar">MR</div><div><div class="author-name">Marcus Reid</div><div class="author-role">Founder, Verde Studio</div></div></div>
+      </div>
+      <div class="testimonial glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Working with NEXUS felt like a true partnership. They understood our vision better than we did."</p>
+        <div class="testimonial-author"><div class="avatar">AP</div><div><div class="author-name">Aisha Patel</div><div class="author-role">CMO, Atlas Travel</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Simple, <span class="gradient-text">transparent pricing</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="price-card glass reveal">
+        <h3>Starter</h3>
+        <p class="muted">Perfect for small businesses and personal brands.</p>
+        <div class="price-amount">$999</div>
+        <ul class="feature-list">
+          <li>5-page website</li><li>Responsive design</li><li>Basic SEO setup</li><li>30 days support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Get Started</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="featured-badge">Most Popular</div>
+        <h3>Professional</h3>
+        <p class="muted">Most popular for growing companies.</p>
+        <div class="price-amount">$2,499</div>
+        <ul class="feature-list">
+          <li>Up to 15 pages</li><li>Custom animations</li><li>Advanced SEO</li><li>CMS integration</li><li>90 days support</li>
+        </ul>
+        <a href="#contact" class="btn btn-block" style="background:#0b0b14;color:#fff;">Get Started</a>
+      </div>
+      <div class="price-card glass reveal">
+        <h3>Enterprise</h3>
+        <p class="muted">Tailored solutions for ambitious teams.</p>
+        <div class="price-amount">Custom</div>
+        <ul class="feature-list">
+          <li>Unlimited pages</li><li>Custom integrations</li><li>Dedicated team</li><li>Priority support</li><li>1 year warranty</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="cta-box glass reveal">
+    <h2>Let's build <span class="gradient-text">something great</span></h2>
+    <p>Ready to elevate your digital presence? Drop your email and we'll be in touch within 24 hours.</p>
+    <form class="cta-form" onsubmit="event.preventDefault(); alert('Thanks! We will reach out soon.'); this.reset();">
+      <input type="email" required placeholder="your@email.com" />
+      <button type="submit" class="btn btn-primary">Get in Touch →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo" style="font-size:1.5rem;margin-bottom:12px;">NE<span class="gradient-text">XUS</span></div>
+      <p style="color:var(--muted);font-size:0.9rem;max-width:320px;">A digital studio crafting modern websites and brand experiences for ambitious businesses.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="#">About</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <div class="socials">
+        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+        <a href="#" class="social-icon" aria-label="Instagram">◎</a>
+        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-icon" aria-label="GitHub">⌥</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 NEXUS Studio. All rights reserved.</div>
+    <div style="display:flex;gap:20px;"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger reveal inside grids
+  document.querySelectorAll('.grid-4 .reveal, .grid-3 .reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i * 80) + 'ms';
+  });
+
+  // Counter animation
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.count;
+        const duration = 1600; const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + '+';
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+</script>
+
+</body>
+</html>
